@@ -205,7 +205,9 @@ class TestPrint < Minitest::Test
     cols = colgroup.css('col')
     assert_equal(4, cols.size, 'Should have 4 col elements (3 for columns + 1 for extra)')
     assert_equal('w50', cols.last['class'], 'Last col should have class="w50"')
-    assert_equal(['what', 'when', 'ticket', 'Other properties'], table.css('thead th').map(&:text))
+    headers = table.css('thead th')
+    assert_equal(['what', 'when', 'ticket', 'Other properties'], headers.map(&:text))
+    assert_equal('col', headers.last['scope'])
   end
 
   def test_refuses_an_unknown_format
